@@ -741,9 +741,9 @@ p {
 
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   align-items: center;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   padding-block: clamp(3rem, 6vw, 5.5rem) clamp(5rem, 10vw, 8.5rem);
 }
 
@@ -795,7 +795,24 @@ p {
 .hero__figure {
   position: relative;
   justify-self: center;
-  width: min(100%, 440px);
+  width: min(100%, 600px);
+}
+
+/* Jesus first and tallest, the Pope beside him: "Face of Jesus, Voice of the Church" */
+.hero__duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+.hero__pope {
+  outline: 1px solid rgb(226 188 99 / 0.6);
+  outline-offset: 7px;
+}
+
+.hero__duo + .quote-card {
+  margin: -2.25rem -1rem 0 -2rem;
 }
 
 .arch {
@@ -861,26 +878,11 @@ p {
 }
 
 .quote-card figcaption {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+  display: grid;
+  gap: 0.15rem;
   margin-top: 0.9rem;
   font-size: 0.8rem;
   color: var(--ink-500);
-}
-
-.quote-card figcaption > div {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.quote-card__avatar {
-  flex: none;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px var(--ivory-50), 0 0 0 3.5px var(--gold-500);
 }
 
 .quote-card figcaption strong {
@@ -926,9 +928,16 @@ p {
       linear-gradient(180deg, rgb(6 20 48 / 0.92) 0%, rgb(6 20 48 / 0.8) 55%, rgb(6 20 48 / 0.92) 100%);
   }
 
+  /* On phones, open with Jesus and the Pope, then the headline */
   .hero__figure {
-    width: min(100%, 380px);
+    order: -1;
+    width: min(100%, 460px);
     margin-inline: auto;
+    margin-top: 0.75rem;
+  }
+
+  .hero__duo + .quote-card {
+    margin: -2rem 0 0;
   }
 
   .quote-card {

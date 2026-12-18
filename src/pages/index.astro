@@ -4,12 +4,12 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Ornament from '../components/Ornament.astro';
-import { featuredSource, featuredVideos, jesusImage, popePhotoCredit, popeQuote, site, socials } from '../data/site';
+import { featuredSource, featuredVideos, jesusImage, popeHeroPhoto, popePhotoCredit, popeQuote, site, socials } from '../data/site';
 
 import heroBg from '../assets/images/hero-basilica-light.jpg';
 import jesus from '../assets/images/jesus.jpg';
 import pope from '../assets/images/pope-leo-xiv.jpg';
-import popePortrait from '../assets/images/pope-leo-xiv-portrait.jpg';
+import popeHero from '../assets/images/pope-leo-xiv-hero.jpg';
 import cross from '../assets/images/cross-sunrise.jpg';
 import candles from '../assets/images/prayer-candles.jpg';
 import filmCrew from '../assets/images/film-crew.jpg';
@@ -46,16 +46,28 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
       </div>
 
       <div class="hero__figure">
-        <div class="arch-frame">
-          <div class="arch">
+        <div class="hero__duo">
+          <div class="arch-frame hero__jesus">
+            <div class="arch">
+              <Image
+                src={jesus}
+                alt={jesusImage.alt}
+                widths={[360, 540, 720, 1000]}
+                sizes="(min-width: 900px) 300px, 54vw"
+                quality={86}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+          <div class="arch hero__pope">
             <Image
-              src={jesus}
-              alt={jesusImage.alt}
-              widths={[400, 600, 880, 1200]}
-              sizes="(min-width: 900px) 440px, 380px"
-              quality={86}
+              src={popeHero}
+              alt={popeHeroPhoto.alt}
+              widths={[300, 480, 640, 900]}
+              sizes="(min-width: 900px) 245px, 44vw"
+              quality={88}
               loading="eager"
-              fetchpriority="high"
             />
           </div>
         </div>
@@ -64,11 +76,8 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
             <p>{popeQuote.text}</p>
           </blockquote>
           <figcaption>
-            <Image class="quote-card__avatar" src={popePortrait} alt="" widths={[64, 128]} sizes="52px" />
-            <div>
-              <strong>{popeQuote.author}</strong>
-              <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
-            </div>
+            <strong>{popeQuote.author}</strong>
+            <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
           </figcaption>
         </figure>
         <p class="photo-credit">
@@ -78,7 +87,7 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
             </>
           )}
           Photo of Pope Leo XIV:{' '}
-          <a href={popePhotoCredit.href} target="_blank" rel="noopener">{popePhotoCredit.text}</a>
+          <a href={popeHeroPhoto.credit.href} target="_blank" rel="noopener">{popeHeroPhoto.credit.text}</a>
         </p>
       </div>
     </div>
