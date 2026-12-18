@@ -110,8 +110,7 @@ const bankRows = [
           If you are a UK taxpayer, Gift Aid lets us claim an extra 25p from HMRC for every £1 you give.
         </p>
         <p>
-          Please download and complete the Gift Aid declaration, then send it to us by post or email. One
-          declaration covers this gift, your future gifts, and any you have made in the past four years.
+          Please download and complete the Gift Aid declaration, then email it to us. One declaration covers this gift, your future gifts, and any you have made in the past four years.
         </p>
         <div class="btn-row">
           <a class="btn btn--gold" href={donateLinks.giftAidForm} download>
@@ -119,10 +118,6 @@ const bankRows = [
           </a>
         </div>
         <dl class="facts">
-          <div>
-            <dt>By post</dt>
-            <dd>{site.name}, {site.address.join(', ')}</dd>
-          </div>
           <div>
             <dt>By email</dt>
             <dd><a href={`mailto:${site.email}?subject=Gift%20Aid%20declaration`}>{site.email}</a></dd>

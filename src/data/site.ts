@@ -10,7 +10,6 @@ export const site = {
   charityNumber: '1189711',
   charityRegisterUrl:
     'https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5153106/charity-overview',
-  address: ['14 Langley Gardens', 'Wolverhampton', 'West Midlands', 'WV3 7JN'],
   motto: 'Face of Jesus, Voice of the Church',
 } as const;
 

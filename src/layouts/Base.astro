@@ -29,14 +29,6 @@ const jsonLd = {
   logo: new URL('/icon-512.png', Astro.site).href,
   email: site.email,
   description: site.description,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.address[0],
-    addressLocality: site.address[1],
-    addressRegion: site.address[2],
-    postalCode: site.address[3],
-    addressCountry: 'GB',
-  },
   identifier: {
     '@type': 'PropertyValue',
     propertyID: 'Registered charity number (England and Wales)',
