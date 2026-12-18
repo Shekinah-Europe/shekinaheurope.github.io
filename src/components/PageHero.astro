@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  image: ImageMetadata;
+  position?: string;
+}
+
+const { eyebrow, title, lead, image, position = '50% 50%' } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="page-hero__bg">
+    <Image
+      src={image}
+      alt=""
+      widths={[768, 1280, 1920, 2048]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      style={`object-position: ${position}`}
+    />
+  </div>
+  <div class="container">
+    <div class="page-hero__inner">
+      <p class="eyebrow eyebrow--light">{eyebrow}</p>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Privacy policy" description="How Shekinah Media Europe handles personal information.">
+  <section class="section">
+    <div class="container--narrow prose">
+      <p class="eyebrow">Privacy policy</p>
+      <h1 class="h2">Your privacy</h1>
+      <p class="lead">
+        {site.name} respects your privacy. This policy explains what personal information we hold, why we hold it and
+        your rights over it.
+      </p>
+      <p><em>Last updated: December 2026.</em></p>
+
+      <h2>Who we are</h2>
+      <p>
+        {site.name} is a charitable incorporated organisation registered in England and Wales (charity no. {site.charityNumber}). We are the data controller for the information described here. You can contact us at{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a> or by post at {site.address.join(', ')}.
+      </p>
+
+      <h2>Visiting this website</h2>
+      <ul>
+        <li>This website does not use cookies, analytics or advertising trackers of its own.</li>
+        <li>There are no accounts, comments or forms that store information on this website.</li>
+        <li>
+          The site is hosted by GitHub Pages, which may log technical information such as your IP address to keep the
+          service secure. See GitHub’s privacy statement for details.
+        </li>
+        <li>Our fonts are served from this website, not from a third party.</li>
+      </ul>
+
+      <h2>Embedded videos</h2>
+      <p>
+        Video thumbnails are loaded from YouTube’s image servers, which means your browser contacts Google when you
+        view pages that show videos. A video player is only loaded when you press play, using YouTube’s
+        privacy-enhanced mode (youtube-nocookie.com). Once a video is playing, YouTube may store information on your
+        device and collect viewing data under Google’s privacy policy.
+      </p>
+
+      <h2>Emails and prayer requests</h2>
+      <p>
+        When you email us, we use your name, email address and message only to reply to you and to deal with your
+        request. Prayer requests are shared only with the members of our team who pray for them. We do not sell your
+        information or share it with others for marketing.
+      </p>
+
+      <h2>Donations and Gift Aid</h2>
+      <ul>
+        <li>
+          If you give by bank transfer, we receive your name and payment reference from our bank, as part of our
+          financial records.
+        </li>
+        <li>
+          If you give through PayPal or Donorbox, they process your payment under their own privacy policies and share
+          your name, email address and the details of your gift with us.
+        </li>
+        <li>
+          If you make a Gift Aid declaration, we keep your name, home address and donation records so that we can
+          claim Gift Aid, and for as long as HMRC requires us to keep them.
+        </li>
+      </ul>
+
+      <h2>How long we keep information</h2>
+      <p>
+        We keep personal information only for as long as we need it for the purpose it was given, or for as long as
+        the law requires, for example financial and Gift Aid records.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Under UK data protection law you can ask for a copy of the personal information we hold about you, and ask us
+        to correct it, delete it, or stop using it. To make a request, email{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>. If you are unhappy with how we have handled your
+        information, you can complain to the Information Commissioner’s Office at{' '}
+        <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.
+      </p>
+
+      <h2>Links to other websites</h2>
+      <p>
+        This website links to other sites, such as YouTube, PayPal and Donorbox. We are not responsible for their
+        privacy practices, so please read their policies.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy from time to time. The latest version will always be on this page.</p>
+    </div>
+  </section>
+</Base>

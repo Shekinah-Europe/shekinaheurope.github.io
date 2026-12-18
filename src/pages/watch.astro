@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Icon from '../components/Icon.astro';
+import { featuredSource, featuredVideos, playlists, socials, type VideoTopic } from '../data/site';
+
+import studio from '../assets/images/studio-camera.jpg';
+
+const youtube = socials.find((s) => s.icon === 'youtube')!.href;
+const topics = [...new Set(featuredVideos.map((v) => v.topic))] as VideoTopic[];
+const count = (t: VideoTopic) => featuredVideos.filter((v) => v.topic === t).length;
+---
+
+<Base
+  title="Watch"
+  description="Catholic stories, teaching and prayer: featured reports on the Church in Britain and the world, and series from the Shekinah Europe YouTube channel."
+>
+  <PageHero
+    eyebrow="Watch"
+    title="Programmes that build up faith"
+    lead="Catholic news, teaching, testimony and prayer. Press play and watch here, or open any video on YouTube."
+    image={studio}
+    position="35% 50%"
+  >
+    <div class="btn-row">
+      <a class="btn btn--gold" href="#stories">Featured stories</a>
+      <a class="btn btn--ghost-light" href="#series">Our series</a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="stories">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Featured stories</p>
+        <h2>The Church in Britain and around the world</h2>
+        <p>
+          Reports from <a href={featuredSource.href} target="_blank" rel="noopener">{featuredSource.name}</a> on faith,
+          witness and the persecuted Church.
+        </p>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter stories by topic" data-filter>
+        <button class="chip" type="button" aria-pressed="true" data-topic="all">
+          All<span class="chip__count">{featuredVideos.length}</span>
+        </button>
+        {
+          topics.map((t) => (
+            <button class="chip" type="button" aria-pressed="false" data-topic={t}>
+              {t}
+              <span class="chip__count">{count(t)}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="video-grid" data-filter-list>
+        {featuredVideos.map((v) => <VideoCard id={v.id} title={v.title} topic={v.topic} source={featuredSource} />)}
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="series">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Our series</p>
+          <h2>From the Shekinah Europe channel</h2>
+          <p>Prayer, catechesis, testimonies and music. Each series plays in full, one episode after another.</p>
+        </div>
+        <a class="btn btn--navy" href={youtube} target="_blank" rel="noopener">
+          <Icon name="youtube" /> Subscribe on YouTube
+        </a>
+      </div>
+      <div class="video-grid">
+        {playlists.map((p) => <VideoCard id={p.id} title={p.title} kind="playlist" cover={p.cover} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="card" data-reveal>
+        <span class="icon-badge icon-badge--navy"><Icon name="monitor-play" /></span>
+        <h3>Shekinah Television</h3>
+        <p>
+          Shekinah Ministries also runs Shekinah Television, a satellite channel based in India that broadcasts
+          Christian programmes, news and current affairs in Malayalam and English.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-filter]');
+  const list = document.querySelector<HTMLElement>('[data-filter-list]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  if (group && list) {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('button[data-topic]')];
+    const cards = [...list.querySelectorAll<HTMLElement>('.video-card')];
+
+    group.addEventListener('click', (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-topic]');
+      if (!button) return;
+      const topic = button.dataset.topic;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = topic === 'all' || card.dataset.topic === topic;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'story' : 'stories'}`;
+    });
+  }
+</script>

@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+import filmCrew from '../assets/images/film-crew.jpg';
+import candles from '../assets/images/prayer-candles.jpg';
+import worship from '../assets/images/worship-gathering.jpg';
+
+const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<Base
+  title="Volunteer"
+  description="Volunteer with Shekinah Media Europe: become a prayer volunteer, or serve as a film maker, videographer or presenter."
+>
+  <PageHero
+    eyebrow="Volunteer"
+    title="Each one of us can make a difference"
+    lead="Together we make a change. If the Holy Spirit is prompting you to take part in this journey with us, there is a place for you."
+    image={worship}
+    position="50% 40%"
+  />
+
+  <section class="section" id="prayer">
+    <div class="container split">
+      <div class="media-frame media-frame--arch" data-reveal>
+        <Image
+          src={candles}
+          alt="Lit votive candles in a quiet chapel before the tabernacle"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 520px, 90vw"
+        />
+      </div>
+      <div class="stack" data-reveal style="--reveal-delay: 0.1s">
+        <p class="eyebrow">Prayer volunteers</p>
+        <h2>Carry the mission in prayer</h2>
+        <p class="lead">
+          Do you have a passion for praying for others? Do you find joy in sharing God’s love with everyone around you?
+        </p>
+        <p>
+          We believe in the power of prayer. As a prayer volunteer, you commit to praying for the ministry, asking for
+          wisdom, discernment and God’s perfect will in all we do.
+        </p>
+        <ul class="check-list">
+          <li>Give at least one hour of your time each week to pray for our intentions</li>
+          <li>Pray from home, at your parish or before the Blessed Sacrament</li>
+          <li>Join a growing community of intercessors across Europe</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--navy" href={mail('Prayer volunteer')}><Icon name="mail" /> Become a prayer volunteer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="media">
+    <div class="container split split--reverse">
+      <div class="media-frame" data-reveal>
+        <Image
+          src={filmCrew}
+          alt="A videographer, seen from behind, filming a candle-lit gathering in a church"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 540px, 90vw"
+        />
+      </div>
+      <div class="stack" data-reveal style="--reveal-delay: 0.1s">
+        <p class="eyebrow">Media team</p>
+        <h2>Film maker, videographer and presenter</h2>
+        <p class="lead">
+          Do you have a passion for film making, or good presentation skills? Can you commit a few days a month?
+        </p>
+        <p>
+          We are looking for volunteer film makers, videographers and presenters to join our team. You will work as
+          part of a small team, so you need to be organised and creative, and to show initiative. You will be
+          comfortable working with minimal direction and taking the creative lead.
+        </p>
+        <ul class="check-list">
+          <li>Film and edit stories of faith, events and interviews</li>
+          <li>Present programmes and reports</li>
+          <li>A few days a month, alongside a small, prayerful team</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--navy" href={mail('Media team volunteer')}><Icon name="mail" /> Apply to the media team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="card" data-reveal style="text-align:center; justify-items:center">
+        <span class="icon-badge"><Icon name="sparkles" /></span>
+        <h3>Have another gift to offer?</h3>
+        <p>
+          Writing, translation, design, technology, events or hospitality: if you would like to serve in another way,
+          write to us at <a href={mail('Volunteering')}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

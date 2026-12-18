@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+import heroBg from '../assets/images/hero-basilica-light.jpg';
+import scripture from '../assets/images/scripture-lectern.jpg';
+import worship from '../assets/images/worship-gathering.jpg';
+---
+
+<Base
+  title="About us"
+  description="Shekinah Media Europe is part of Shekinah Ministries: a lay Catholic ministry in full communion with the Church, rooted in the Catholic Charismatic Renewal, sharing the Gospel through media."
+>
+  <PageHero
+    eyebrow="About us"
+    title="Bringing the glorious presence of Christ to the world"
+    lead="A lay Catholic media mission in Europe, part of the wider family of Shekinah Ministries."
+    image={heroBg}
+    position="70% 40%"
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h2>From Kerala to the heart of Europe</h2>
+        <p class="lead">
+          {site.name} is part of Shekinah Ministries, a lay Catholic movement of evangelisation founded in the State of
+          Kerala, India, in the Great Jubilee Year 2000.
+        </p>
+        <p>
+          <strong>Shekinah</strong> is a Hebrew word meaning the glorious presence of God. The ministry exists to
+          bring the glorious presence of Christ to this world in every way it can.
+        </p>
+        <p>
+          Perhaps the most ambitious mission Shekinah Ministries has taken up for the Lord and His Church is{' '}
+          <strong>Shekinah Television</strong>, a satellite channel based in India and available on many platforms
+          around the world.
+        </p>
+        <p>
+          <strong>Shekinah Europe</strong> is our newer initiative, registered as a charity in England and Wales in
+          2020. Through it, we bring the same mission to the people of Europe, in English and other languages.
+        </p>
+      </div>
+      <div class="media-frame" data-reveal style="--reveal-delay: 0.1s">
+        <Image
+          src={scripture}
+          alt="An open Bible and a wooden rosary on a church lectern in morning light"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 540px, 90vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container split split--reverse">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Our identity</p>
+        <h2>Catholic, in full communion, open to the Spirit</h2>
+        <p class="lead">
+          We are a Catholic ministry in full communion with the Church: faithful to her teaching, and in communion with
+          the Holy Father and the bishops.
+        </p>
+        <p>
+          We are rooted in the spirit of the Catholic Charismatic Renewal, the current of grace that calls every
+          believer to a personal encounter with Jesus Christ, baptism in the Holy Spirit, and a life of praise,
+          prayer and service in and for the Church.
+        </p>
+        <div class="motto">
+          <span>Our motto</span>
+          <strong>{site.motto}</strong>
+        </div>
+      </div>
+      <div class="media-frame media-frame--arch" data-reveal style="--reveal-delay: 0.1s">
+        <Image
+          src={worship}
+          alt="A congregation in prayer before the Blessed Sacrament exposed in a monstrance on the altar"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 520px, 90vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow eyebrow--center">Our vision</p>
+        <h2>Revealing the rainbow beyond the dark clouds</h2>
+        <p class="lead">
+          The sole aim of our work is to reveal God’s intervention through current affairs, and to form dedicated souls
+          for the Lord and the Church, with the power of the Holy Spirit.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card" data-reveal>
+          <span class="icon-badge icon-badge--navy"><Icon name="sparkles" /></span>
+          <h3>Inspiring, not merely entertaining</h3>
+          <p>
+            In an era when much of the media spreads negativity through distorted and biased stories, we anchor
+            ourselves in hope.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--reveal-delay: 0.08s">
+          <span class="icon-badge icon-badge--navy"><Icon name="flame" /></span>
+          <h3>Empowering, not merely exciting</h3>
+          <p>
+            Every programme is made to build up faith and equip people to live the Gospel in their families, parishes
+            and workplaces.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--reveal-delay: 0.16s">
+          <span class="icon-badge icon-badge--navy"><Icon name="heart" /></span>
+          <h3>Redeeming, not merely refreshing</h3>
+          <p>
+            We tell the stories of what God is doing today, so that viewers can encounter Christ who makes all things
+            new.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">What we do</p>
+        <h2>Media, prayer and mission</h2>
+        <ul class="check-list">
+          <li>Faith-based television and digital content</li>
+          <li>Programmes on Scripture, Church teaching and Christian life</li>
+          <li>Catholic news, reflections and stories of faith, hope and service</li>
+          <li>Resources for families, youth and communities</li>
+          <li>Retreats and intercessory prayer</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="/watch"><Icon name="play" /> Watch our programmes</a>
+          <a class="btn btn--ghost" href="/volunteer">Volunteer with us</a>
+        </div>
+      </div>
+      <div class="stack" data-reveal style="--reveal-delay: 0.1s">
+        <dl class="facts">
+          <div>
+            <dt>Charity</dt>
+            <dd>{site.name}</dd>
+          </div>
+          <div>
+            <dt>Registered</dt>
+            <dd>
+              Charity no. {site.charityNumber}, England and Wales (CIO, registered 29 May 2020)
+            </dd>
+          </div>
+          <div>
+            <dt>Gift Aid</dt>
+            <dd>Recognised by HMRC</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          </div>
+          <div>
+            <dt>Public record</dt>
+            <dd>
+              <a href={site.charityRegisterUrl} target="_blank" rel="noopener">View on the Charity Commission register</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

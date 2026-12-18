@@ -1,0 +1,304 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Ornament from '../components/Ornament.astro';
+import { featuredSource, featuredVideos, popePhotoCredit, popeQuote, site, socials } from '../data/site';
+
+import heroBg from '../assets/images/hero-basilica-light.jpg';
+import pope from '../assets/images/pope-leo-xiv.jpg';
+import worship from '../assets/images/worship-gathering.jpg';
+import cross from '../assets/images/cross-sunrise.jpg';
+import candles from '../assets/images/prayer-candles.jpg';
+import filmCrew from '../assets/images/film-crew.jpg';
+import studio from '../assets/images/studio-camera.jpg';
+import europe from '../assets/images/europe-network.jpg';
+
+const youtube = socials.find((s) => s.icon === 'youtube')!.href;
+const pick = (id: string) => featuredVideos.find((v) => v.id === id)!;
+const lead = featuredVideos[0];
+const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg">
+      <Image src={heroBg} alt="" widths={[768, 1280, 1920, 2048]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--light">Catholic media for a hope-filled world</p>
+        <h1>Bringing the <em>Good News</em> to every home</h1>
+        <p class="hero__lead">
+          {site.name} is a lay Catholic ministry in full communion with the Church, rooted in the spirit of the Catholic
+          Charismatic Renewal. We share the light of Christ through modern media, across Europe and beyond.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="/watch"><Icon name="play" /> Watch our programmes</a>
+          <a class="btn btn--ghost-light" href="/donate">Support the mission</a>
+        </div>
+        <p class="hero__virtues">
+          Faith <span aria-hidden="true"></span> Hope <span aria-hidden="true"></span> Love
+        </p>
+      </div>
+
+      <div class="hero__figure">
+        <div class="arch-frame">
+          <div class="arch">
+            <Image
+              src={pope}
+              alt="Pope Leo XIV, smiling, at his audience with representatives of the media on 12 May 2025"
+              widths={[360, 540, 720, 880]}
+              sizes="(min-width: 900px) 440px, 380px"
+              loading="eager"
+            />
+          </div>
+        </div>
+        <figure class="quote-card">
+          <blockquote cite={popeQuote.href}>
+            <p>{popeQuote.text}</p>
+          </blockquote>
+          <figcaption>
+            <strong>{popeQuote.author}</strong>
+            <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
+          </figcaption>
+        </figure>
+        <p class="photo-credit">
+          <a href={popePhotoCredit.href} target="_blank" rel="noopener">{popePhotoCredit.text}</a>
+        </p>
+      </div>
+    </div>
+    <svg class="hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 C 360 10 720 100 1080 50 C 1260 25 1380 30 1440 40 L1440 90 L0 90 Z" fill="currentColor" />
+      <path d="M0 58 C 360 8 720 98 1080 48 C 1260 23 1380 28 1440 38" fill="none" stroke="#d6a84a" stroke-width="2" />
+    </svg>
+  </section>
+
+  <!-- Who we are -->
+  <section class="section">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Who we are</p>
+        <h2>The glorious presence of God, shared through media</h2>
+        <p class="lead">
+          {site.name} is part of Shekinah Ministries, a lay Catholic movement of evangelisation founded in Kerala,
+          India, in the Great Jubilee Year 2000. We are a registered Catholic charity (no. {site.charityNumber}),
+          committed to sharing the message of Jesus Christ through modern media across Europe and beyond.
+        </p>
+        <p>
+          In a media landscape too often given over to negativity, we want to lift the hope of our viewers by revealing
+          the rainbow beyond the dark clouds. Our programmes aim to be inspiring rather than entertaining, empowering
+          rather than exciting, redeeming rather than merely refreshing.
+        </p>
+        <p><a class="text-link" href="/about">Read our story <Icon name="arrow-right" /></a></p>
+      </div>
+      <div class="stack" data-reveal style="--reveal-delay: 0.1s">
+        <div class="word">
+          <span class="word__hebrew" lang="he" dir="rtl">שכינה</span>
+          <span class="word__term">Shekinah</span>
+          <p class="word__meaning">
+            A Hebrew word for the glorious presence of God dwelling among His people. Our ministry exists to bring the
+            glorious presence of Christ to the world in every way we can.
+          </p>
+        </div>
+        <div class="motto">
+          <span>Our motto</span>
+          <strong>{site.motto}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow eyebrow--center">Our calling</p>
+        <h2>We share the light of Christ through media</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card card--hover" data-reveal>
+          <span class="icon-badge"><Icon name="flame" /></span>
+          <h3>Our mission</h3>
+          <p>
+            To proclaim the Gospel, strengthen faith, and be a voice of hope, especially for the marginalised and those
+            searching for meaning in life.
+          </p>
+        </article>
+        <article class="card card--hover" data-reveal style="--reveal-delay: 0.08s">
+          <span class="icon-badge"><Icon name="clapperboard" /></span>
+          <h3>What we do</h3>
+          <ul class="check-list">
+            <li>Faith-based television and digital content</li>
+            <li>Programmes on Scripture, Church teaching and Christian life</li>
+            <li>Stories of faith, hope and service</li>
+            <li>Resources for families, youth and communities</li>
+          </ul>
+        </article>
+        <article class="card card--hover" data-reveal style="--reveal-delay: 0.16s">
+          <span class="icon-badge"><Icon name="radio" /></span>
+          <h3>Our programmes</h3>
+          <p>
+            Inspiring talks, catechesis, Church news, reflections and special programmes, in English and other
+            languages.
+          </p>
+          <p><a class="text-link" href="/watch">Start watching <Icon name="arrow-right" /></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooted in the Church -->
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Rooted in the Church</p>
+        <h2>In full communion with the Church, alive in the Spirit</h2>
+        <p class="lead">
+          We are a Catholic ministry, faithful to the teaching of the Church and in communion with the Holy Father and
+          the bishops.
+        </p>
+        <p>
+          Our life and work grow from the Catholic Charismatic Renewal: a living, personal relationship with Jesus,
+          openness to the gifts of the Holy Spirit, and a deep love for the Church and her sacraments.
+        </p>
+        <ul class="check-list">
+          <li>Centred on the Holy Eucharist and Eucharistic adoration</li>
+          <li>Nourished by Sacred Scripture and the teaching of the Church</li>
+          <li>Sustained by intercessory prayer, retreats and praise</li>
+        </ul>
+      </div>
+      <div class="media-frame media-frame--arch" data-reveal style="--reveal-delay: 0.1s">
+        <Image
+          src={worship}
+          alt="A congregation in prayer before the Blessed Sacrament exposed in a monstrance on the altar"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 520px, 90vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest stories -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Latest stories</p>
+          <h2>Stories of faith, hope and courage</h2>
+          <p>Featured reports on the life of the Church in Britain and around the world.</p>
+        </div>
+        <a class="btn btn--ghost" href="/watch">See all stories <Icon name="arrow-right" /></a>
+      </div>
+      <div class="video-feature">
+        <div class="video-feature__lead" data-reveal>
+          <VideoCard
+            id={lead.id}
+            title={lead.title}
+            topic={lead.topic}
+            source={featuredSource}
+            sizes="(min-width: 960px) 700px, 100vw"
+          />
+        </div>
+        <div class="video-feature__side">
+          {
+            side.map((v, i) => (
+              <div data-reveal style={`--reveal-delay: ${0.08 * (i + 1)}s`}>
+                <VideoCard id={v.id} title={v.title} topic={v.topic} source={featuredSource} sizes="200px" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripture -->
+  <section class="scripture on-dark">
+    <div class="scripture__bg">
+      <Image src={cross} alt="" widths={[768, 1280, 1920, 2048]} sizes="100vw" />
+    </div>
+    <div class="container scripture__inner" data-reveal>
+      <Ornament />
+      <blockquote>
+        <p>“My people have gone into captivity, because they have no knowledge.”</p>
+      </blockquote>
+      <cite>Isaiah 5:13</cite>
+      <p class="scripture__note">
+        That is why we bring the truth and beauty of the Gospel into homes across Europe: one programme, one story,
+        one prayer at a time.
+      </p>
+    </div>
+  </section>
+
+  <!-- Get involved -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow eyebrow--center">Get involved</p>
+        <h2>Each one of us can make a difference</h2>
+        <p class="lead">Together we make a change. Join the mission in prayer, with your gifts, or with your support.</p>
+      </div>
+      <div class="grid-3">
+        <a class="involve-card" href="/volunteer#prayer" data-reveal>
+          <div class="involve-card__img">
+            <Image src={candles} alt="" widths={[400, 640, 800]} sizes="(min-width: 960px) 380px, (min-width: 680px) 45vw, 100vw" />
+          </div>
+          <div class="involve-card__body">
+            <span class="icon-badge"><Icon name="candle" /></span>
+            <h3>Pray with us</h3>
+            <p>Give an hour a week to intercede for the ministry: for wisdom, discernment and God’s perfect will.</p>
+            <span class="text-link">Become a prayer volunteer <Icon name="arrow-right" /></span>
+          </div>
+        </a>
+        <a class="involve-card" href="/volunteer#media" data-reveal style="--reveal-delay: 0.08s">
+          <div class="involve-card__img">
+            <Image src={filmCrew} alt="" widths={[400, 640, 800]} sizes="(min-width: 960px) 380px, (min-width: 680px) 45vw, 100vw" />
+          </div>
+          <div class="involve-card__body">
+            <span class="icon-badge"><Icon name="video" /></span>
+            <h3>Use your gifts</h3>
+            <p>Film makers, videographers and presenters: help us tell the stories that build up faith.</p>
+            <span class="text-link">Join the media team <Icon name="arrow-right" /></span>
+          </div>
+        </a>
+        <a class="involve-card" href="/donate" data-reveal style="--reveal-delay: 0.16s">
+          <div class="involve-card__img">
+            <Image src={studio} alt="" widths={[400, 640, 800]} sizes="(min-width: 960px) 380px, (min-width: 680px) 45vw, 100vw" />
+          </div>
+          <div class="involve-card__body">
+            <span class="icon-badge"><Icon name="heart" /></span>
+            <h3>Support the mission</h3>
+            <p>We rely entirely on the generosity of people like you. Every gift, large or small, spreads the Gospel.</p>
+            <span class="text-link">Make a donation <Icon name="arrow-right" /></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Europe band -->
+  <section class="europe-band on-dark">
+    <div class="europe-band__bg">
+      <Image src={europe} alt="" widths={[768, 1280, 1920, 2048]} sizes="100vw" />
+    </div>
+    <div class="container">
+      <div class="europe-band__inner" data-reveal>
+        <p class="triad" aria-label="For Jesus, with Jesus, like Jesus">
+          <span><em>for</em>Jesus</span>
+          <span><em>with</em>Jesus</span>
+          <span><em>like</em>Jesus</span>
+        </p>
+        <p class="lead">We are driven by the unique mission of connecting people through good news.</p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href={youtube} target="_blank" rel="noopener">
+            <Icon name="youtube" /> Subscribe on YouTube
+          </a>
+          <a class="btn btn--ghost-light" href="/contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

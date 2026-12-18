@@ -1,0 +1,96 @@
+---
+// A YouTube video or playlist that loads only a thumbnail until it's played.
+// The player comes from youtube-nocookie.com and loads only after a click.
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  kind?: 'video' | 'playlist';
+  /** Video ID whose thumbnail represents a playlist. */
+  cover?: string;
+  topic?: string;
+  source?: { name: string; href: string };
+  eager?: boolean;
+  sizes?: string;
+}
+
+const {
+  id,
+  title,
+  kind = 'video',
+  cover,
+  topic,
+  source,
+  eager = false,
+  sizes = '(min-width: 1200px) 380px, (min-width: 960px) 30vw, (min-width: 620px) 45vw, 100vw',
+} = Astro.props;
+
+const thumbId = cover ?? id;
+const thumb = (name: string) => `https://i.ytimg.com/vi/${thumbId}/${name}.jpg`;
+const watchUrl =
+  kind === 'playlist' ? `https://www.youtube.com/playlist?list=${id}` : `https://www.youtube.com/watch?v=${id}`;
+---
+
+<article class="video-card" data-topic={topic}>
+  <yt-lite class="yt" data-id={id} data-kind={kind} data-title={title}>
+    <button class="yt__play" type="button">
+      <img
+        src={thumb('hqdefault')}
+        srcset={`${thumb('mqdefault')} 320w, ${thumb('hqdefault')} 480w, ${thumb('sddefault')} 640w, ${thumb('maxresdefault')} 1280w`}
+        sizes={sizes}
+        alt=""
+        width="480"
+        height="270"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      <span class="yt__icon" aria-hidden="true"><Icon name="play" /></span>
+      {kind === 'playlist' && (
+        <span class="yt__badge" aria-hidden="true">
+          <Icon name="list" />
+          Series
+        </span>
+      )}
+      <span class="visually-hidden">{kind === 'playlist' ? 'Play series' : 'Play video'}: {title}</span>
+    </button>
+  </yt-lite>
+  <div class="video-card__body">
+    {topic && <p class="video-card__topic">{topic}</p>}
+    <h3 class="video-card__title">{title}</h3>
+    <p class="video-card__meta">
+      {source && <span>{source.name}</span>}
+      <a href={watchUrl} target="_blank" rel="noopener">
+        Open on YouTube <Icon name="external" />
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </p>
+  </div>
+</article>
+
+<script>
+  class YtLite extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')?.addEventListener('click', () => this.play(), { once: true });
+    }
+
+    play() {
+      const { id = '', kind, title = 'YouTube video' } = this.dataset;
+      const params = 'autoplay=1&rel=0&modestbranding=1';
+      const src =
+        kind === 'playlist'
+          ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(id)}&${params}`
+          : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      this.replaceChildren(iframe);
+      iframe.focus();
+    }
+  }
+
+  if (!customElements.get('yt-lite')) customElements.define('yt-lite', YtLite);
+</script>

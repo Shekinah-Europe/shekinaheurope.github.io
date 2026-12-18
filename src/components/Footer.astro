@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logoLight from '../assets/brand/logo-mark-light.png';
+import { nav, site, socials } from '../data/site';
+
+const year = new Date().getFullYear();
+const youtube = socials.find((s) => s.icon === 'youtube')!.href;
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div class="site-footer__about">
+      <a class="brand" href="/" aria-label={`${site.name}, home`}>
+        <Image src={logoLight} alt="" width={96} densities={[1, 2]} />
+        <span class="brand__text">
+          <span class="brand__name">Shekinah Media Europe</span>
+          <span class="brand__tag">{site.tagline}</span>
+        </span>
+      </a>
+      <p>
+        A lay Catholic ministry in full communion with the Church, rooted in the spirit of the Catholic Charismatic
+        Renewal. For Jesus, with Jesus, like Jesus.
+      </p>
+      <ul class="socials" role="list">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.name} (opens in a new tab)`}>
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2>Explore</h2>
+      <ul role="list">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/donate">Donate</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Get involved</h2>
+      <ul role="list">
+        <li><a href="/volunteer#prayer">Pray with us</a></li>
+        <li><a href="/volunteer#media">Volunteer your gifts</a></li>
+        <li><a href="/donate#gift-aid">Gift Aid</a></li>
+        <li><a href={youtube} target="_blank" rel="noopener">Subscribe on YouTube</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Contact</h2>
+      <ul class="footer-contact" role="list">
+        <li>
+          <Icon name="mail" />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>
+          <Icon name="map-pin" />
+          <span>{site.address.join(', ')}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>
+      © {year} {site.name}. Registered charity in England and Wales,{' '}
+      <a href={site.charityRegisterUrl} target="_blank" rel="noopener">no. {site.charityNumber}</a>.
+    </p>
+    <p><a href="/privacy">Privacy policy</a></p>
+  </div>
+</footer>

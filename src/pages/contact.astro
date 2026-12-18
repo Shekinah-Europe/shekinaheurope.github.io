@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site, socials } from '../data/site';
+
+import europe from '../assets/images/europe-network.jpg';
+
+const youtube = socials.find((s) => s.icon === 'youtube')!.href;
+---
+
+<Base title="Contact" description="Contact Shekinah Media Europe by email or post.">
+  <PageHero
+    eyebrow="Contact"
+    title="We would love to hear from you"
+    lead="Whether you have a prayer request, a story to share, a question about our programmes or would like to help, please get in touch."
+    image={europe}
+    position="60% 50%"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        <a class="card" href={`mailto:${site.email}`} data-reveal>
+          <span class="icon-badge"><Icon name="mail" /></span>
+          <h3>Email</h3>
+          <p>The quickest way to reach us. We will be in touch soon.</p>
+          <span class="text-link">{site.email} <Icon name="arrow-right" /></span>
+        </a>
+        <div class="card" data-reveal style="--reveal-delay: 0.08s">
+          <span class="icon-badge"><Icon name="map-pin" /></span>
+          <h3>Post</h3>
+          <address style="font-style:normal">
+            {site.name}<br />
+            {site.address.map((line) => <>{line}<br /></>)}
+          </address>
+        </div>
+        <a class="card" href={youtube} target="_blank" rel="noopener" data-reveal style="--reveal-delay: 0.16s">
+          <span class="icon-badge"><Icon name="youtube" /></span>
+          <h3>YouTube</h3>
+          <p>Subscribe to Shekinah Europe for new programmes, series and prayer.</p>
+          <span class="text-link">@shekinaheurope <Icon name="arrow-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream section--tight">
+    <div class="container--narrow" style="text-align:center">
+      <div class="stack" data-reveal style="justify-items:center">
+        <p class="eyebrow eyebrow--center">Prayer requests</p>
+        <h2>Let us pray for you</h2>
+        <p class="lead">
+          Our prayer volunteers intercede for the intentions entrusted to us. Write to us with your prayer request and
+          we will hold it in prayer.
+        </p>
+        <a class="btn btn--navy" href={`mailto:${site.email}?subject=${encodeURIComponent('Prayer request')}`}>
+          <Icon name="candle" /> Send a prayer request
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Ornament from '../components/Ornament.astro';
+import { bank, donateLinks, site } from '../data/site';
+
+import heroBg from '../assets/images/cross-sunrise.jpg';
+import scripture from '../assets/images/scripture-lectern.jpg';
+
+const bankRows = [
+  { label: 'Bank', value: bank.bankName, copy: false },
+  { label: 'Account name', value: bank.accountName, copy: true },
+  { label: 'Sort code', value: bank.sortCode, copy: true },
+  { label: 'Account number', value: bank.accountNumber, copy: true },
+];
+---
+
+<Base
+  title="Donate"
+  description="Support Shekinah Media Europe, a registered Catholic charity (no. 1189711). Give by bank transfer, PayPal or card, and add 25% with Gift Aid."
+>
+  <PageHero
+    eyebrow="Donate"
+    title="Help us bring the Good News to every home"
+    lead="Shekinah Media Europe relies entirely on the kind donations of people like you. Every gift, however large or small, helps spread the Gospel and touch lives every day."
+    image={heroBg}
+    position="20% 60%"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <Ornament />
+        <p class="serif-italic h2" style="color: var(--navy-900)">
+          “Give, and it will be given to you. A good measure, pressed down, shaken together, running over, will be put
+          into your lap.”
+        </p>
+        <p class="eyebrow eyebrow--center">Luke 6:38</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-reveal id="bank-transfer">
+          <span class="badge">Preferred</span>
+          <span class="icon-badge"><Icon name="bank" /></span>
+          <h3>Bank transfer</h3>
+          <p>The whole of your gift reaches the mission, with no fees taken by a payment provider.</p>
+          <dl class="facts">
+            {
+              bankRows.map((row) => (
+                <div>
+                  <dt>{row.label}</dt>
+                  <dd class="bank-row">
+                    <span class="value">{row.value}</span>
+                    {row.copy && (
+                      <button class="copy-btn" type="button" data-copy={row.value.replace(/-/g, '')}>
+                        <Icon name="copy" />
+                        <span data-copy-label>Copy</span>
+                        <span class="visually-hidden"> {row.label.toLowerCase()}</span>
+                      </button>
+                    )}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </article>
+
+        <article class="card" data-reveal style="--reveal-delay: 0.08s" id="paypal">
+          <span class="icon-badge"><Icon name="heart" /></span>
+          <h3>PayPal</h3>
+          <p>Give once or regularly using your PayPal account or a card through PayPal.</p>
+          <form action="https://www.paypal.com/donate" method="post" target="_blank">
+            <input type="hidden" name="hosted_button_id" value={donateLinks.paypalHostedButtonId} />
+            <button class="btn btn--navy" type="submit">
+              Donate with PayPal <Icon name="external" />
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </button>
+          </form>
+          <div style="display:flex; gap:1rem; align-items:center;">
+            <img class="qr" src="/images/paypal-qr-code.png" alt="QR code for donating to Shekinah Media Europe with PayPal" width="132" height="132" loading="lazy" />
+            <p style="font-size:0.9rem">On your phone? Scan the code with your camera to give through PayPal.</p>
+          </div>
+        </article>
+
+        <article class="card" data-reveal style="--reveal-delay: 0.16s" id="card">
+          <span class="icon-badge"><Icon name="card" /></span>
+          <h3>Card via Donorbox</h3>
+          <p>Give securely by debit or credit card through our Donorbox page. You can choose a one-off or monthly gift.</p>
+          <a class="btn btn--navy" href={donateLinks.donorbox} target="_blank" rel="noopener">
+            Give by card <Icon name="external" />
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <p class="note">
+            Payment providers such as PayPal and Donorbox take a small fee from each gift, so bank transfer is our
+            preferred option.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="gift-aid">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Gift Aid</p>
+        <h2>Add 25% to your gift, at no extra cost to you</h2>
+        <p class="lead">
+          If you are a UK taxpayer, Gift Aid lets us claim an extra 25p from HMRC for every £1 you give.
+        </p>
+        <p>
+          Please download and complete the Gift Aid declaration, then send it to us by post or email. One
+          declaration covers this gift, your future gifts, and any you have made in the past four years.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href={donateLinks.giftAidForm} download>
+            <Icon name="download" /> Download the Gift Aid form (PDF)
+          </a>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>By post</dt>
+            <dd>{site.name}, {site.address.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>By email</dt>
+            <dd><a href={`mailto:${site.email}?subject=Gift%20Aid%20declaration`}>{site.email}</a></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="media-frame" data-reveal style="--reveal-delay: 0.1s">
+        <Image
+          src={scripture}
+          alt="An open Bible and a wooden rosary on a church lectern in morning light"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 540px, 90vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow" style="text-align:center">
+      <p class="lead" data-reveal>
+        {site.name} is a registered charity in England and Wales (no. {site.charityNumber}). Thank you for your
+        generosity and kindness. Please be assured of our prayers.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const label = button.querySelector('[data-copy-label]');
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.setAttribute('data-copied', '');
+        if (label) label.textContent = 'Copied';
+        setTimeout(() => {
+          button.removeAttribute('data-copied');
+          if (label) label.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        if (label) label.textContent = 'Select to copy';
+      }
+    });
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Ornament from '../components/Ornament.astro';
+---
+
+<Base title="Page not found">
+  <section class="section">
+    <div class="container--narrow" style="text-align:center">
+      <div class="stack" style="justify-items:center">
+        <Ornament />
+        <p class="eyebrow eyebrow--center">Page not found</p>
+        <h1 class="h2">“Seek, and you will find”</h1>
+        <p class="lead">The page you were looking for has moved or no longer exists. Let us help you find your way.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn--navy" href="/">Go to the home page <Icon name="arrow-right" /></a>
+          <a class="btn btn--ghost" href="/watch">Watch our programmes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
