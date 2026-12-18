@@ -861,11 +861,26 @@ p {
 }
 
 .quote-card figcaption {
-  display: grid;
-  gap: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
   margin-top: 0.9rem;
   font-size: 0.8rem;
   color: var(--ink-500);
+}
+
+.quote-card figcaption > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.quote-card__avatar {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--ivory-50), 0 0 0 3.5px var(--gold-500);
 }
 
 .quote-card figcaption strong {
@@ -1130,6 +1145,18 @@ a.card:hover,
 
 .media-frame--arch::after {
   border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+
+.media-credit {
+  margin-top: 1.9rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-500);
+  text-align: right;
+}
+
+.media-credit a {
+  color: inherit;
 }
 
 .motto {

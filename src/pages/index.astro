@@ -4,11 +4,12 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Ornament from '../components/Ornament.astro';
-import { featuredSource, featuredVideos, popePhotoCredit, popeQuote, site, socials } from '../data/site';
+import { featuredSource, featuredVideos, jesusImage, popePhotoCredit, popeQuote, site, socials } from '../data/site';
 
 import heroBg from '../assets/images/hero-basilica-light.jpg';
+import jesus from '../assets/images/jesus.jpg';
 import pope from '../assets/images/pope-leo-xiv.jpg';
-import worship from '../assets/images/worship-gathering.jpg';
+import popePortrait from '../assets/images/pope-leo-xiv-portrait.jpg';
 import cross from '../assets/images/cross-sunrise.jpg';
 import candles from '../assets/images/prayer-candles.jpg';
 import filmCrew from '../assets/images/film-crew.jpg';
@@ -48,12 +49,13 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
         <div class="arch-frame">
           <div class="arch">
             <Image
-              src={pope}
-              alt="Pope Leo XIV, smiling, at a general audience in Saint Peter’s Square in March 2026"
+              src={jesus}
+              alt={jesusImage.alt}
               widths={[400, 600, 880, 1200]}
               sizes="(min-width: 900px) 440px, 380px"
               quality={86}
               loading="eager"
+              fetchpriority="high"
             />
           </div>
         </div>
@@ -62,11 +64,20 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
             <p>{popeQuote.text}</p>
           </blockquote>
           <figcaption>
-            <strong>{popeQuote.author}</strong>
-            <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
+            <Image class="quote-card__avatar" src={popePortrait} alt="" widths={[64, 128]} sizes="52px" />
+            <div>
+              <strong>{popeQuote.author}</strong>
+              <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
+            </div>
           </figcaption>
         </figure>
         <p class="photo-credit">
+          {jesusImage.credit && (
+            <>
+              <a href={jesusImage.credit.href} target="_blank" rel="noopener">{jesusImage.credit.text}</a>.{' '}
+            </>
+          )}
+          Photo of Pope Leo XIV:{' '}
           <a href={popePhotoCredit.href} target="_blank" rel="noopener">{popePhotoCredit.text}</a>
         </p>
       </div>
@@ -171,14 +182,21 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
           <li>Sustained by intercessory prayer, retreats and praise</li>
         </ul>
       </div>
-      <div class="media-frame media-frame--arch" data-reveal style="--reveal-delay: 0.1s">
-        <Image
-          src={worship}
-          alt="A congregation in prayer before the Blessed Sacrament exposed in a monstrance on the altar"
-          widths={[480, 720, 960]}
-          sizes="(min-width: 900px) 520px, 90vw"
-        />
-      </div>
+      <figure data-reveal style="--reveal-delay: 0.1s">
+        <div class="media-frame media-frame--arch">
+          <Image
+            src={pope}
+            alt="Pope Leo XIV, smiling, at a general audience in Saint Peter’s Square in March 2026"
+            widths={[480, 720, 960, 1200]}
+            sizes="(min-width: 900px) 520px, 90vw"
+            quality={86}
+          />
+        </div>
+        <figcaption class="media-credit">
+          Pope Leo XIV, March 2026. Photo:{' '}
+          <a href={popePhotoCredit.href} target="_blank" rel="noopener">{popePhotoCredit.text}</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 

@@ -47,8 +47,14 @@ export const popeQuote = {
   href: 'https://www.vatican.va/content/leo-xiv/en/speeches/2025/may/documents/20250512-media.html',
 } as const;
 
+// The picture of Jesus at the top of the home page. It was painted for this site, so it needs no credit; set
+// `credit` if it is ever replaced with someone else's work.
+export const jesusImage: { alt: string; credit?: { text: string; href: string } } = {
+  alt: 'The Sacred Heart of Jesus: Christ in a white tunic and red mantle, pointing to his radiant heart crowned with thorns',
+};
+
 export const popePhotoCredit = {
-  text: 'Photo: Estonian Foreign Ministry, CC BY 4.0, cropped',
+  text: 'Estonian Foreign Ministry, CC BY 4.0, cropped',
   href: 'https://commons.wikimedia.org/wiki/File:Paavst_Leo_XIV_audients_25.03.2026_(cropped).jpg',
   license: 'https://creativecommons.org/licenses/by/4.0/',
 } as const;

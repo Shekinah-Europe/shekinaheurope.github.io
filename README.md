@@ -37,7 +37,10 @@ settings, under **Pages**, the source must be set to **GitHub Actions**.
 - `src/assets/images/pope-leo-xiv.jpg`: Pope Leo XIV at a general audience, 25 March 2026. Photo by the Estonian
   Foreign Ministry, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paavst_Leo_XIV_audients_25.03.2026_(cropped).jpg),
-  cropped. The credit must stay next to the photo wherever it is used.
+  cropped. The credit must stay next to the photo wherever it is used. `pope-leo-xiv-portrait.jpg` is a square crop
+  of the same photo, used in the quote card, and needs the same credit.
+- `src/assets/images/jesus.jpg`: the Sacred Heart of Jesus at the top of the home page, an AI-generated painting made
+  for this site.
 - The other photographs in `src/assets/images/` are AI-generated illustrations made for this site. They show no
   real people or places.
 - The logo mark in `src/assets/brand/` is cut out of the charity's existing logo.
