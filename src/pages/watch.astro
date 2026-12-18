@@ -31,13 +31,18 @@ const count = (t: VideoTopic) => featuredVideos.filter((v) => v.topic === t).len
 
   <section class="section" id="stories">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">Featured stories</p>
-        <h2>The Church in Britain and around the world</h2>
-        <p>
-          Reports from <a href={featuredSource.href} target="_blank" rel="noopener">{featuredSource.name}</a> on faith,
-          witness and the persecuted Church.
-        </p>
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Featured stories from SG News</p>
+          <h2>The Church in Britain and around the world</h2>
+          <p>
+            SG News (SG stands for Shekinah Global) is the global YouTube news channel of the Shekinah family,
+            reporting on faith, witness and the persecuted Church.
+          </p>
+        </div>
+        <a class="btn btn--navy" href={featuredSource.href} target="_blank" rel="noopener">
+          <Icon name="youtube" /> Subscribe to SG News
+        </a>
       </div>
 
       <div class="chips" role="group" aria-label="Filter stories by topic" data-filter>
@@ -80,14 +85,29 @@ const count = (t: VideoTopic) => featuredVideos.filter((v) => v.topic === t).len
   </section>
 
   <section class="section section--tight">
-    <div class="container--narrow">
-      <div class="card" data-reveal>
-        <span class="icon-badge icon-badge--navy"><Icon name="monitor-play" /></span>
-        <h3>Shekinah Television</h3>
-        <p>
-          Shekinah Ministries also runs Shekinah Television, a satellite channel based in India that broadcasts
-          Christian programmes, news and current affairs in Malayalam and English.
-        </p>
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow eyebrow--center">The Shekinah family</p>
+        <h2>More from Shekinah</h2>
+      </div>
+      <div class="grid-2">
+        <a class="card" href={featuredSource.href} target="_blank" rel="noopener" data-reveal>
+          <span class="icon-badge"><Icon name="globe" /></span>
+          <h3>SG News: Shekinah Global</h3>
+          <p>
+            The global YouTube news channel of the Shekinah family: Catholic news, interviews and stories of faith
+            from Britain and around the world.
+          </p>
+          <span class="text-link">Watch on YouTube <Icon name="arrow-right" /></span>
+        </a>
+        <div class="card" data-reveal style="--reveal-delay: 0.08s">
+          <span class="icon-badge icon-badge--navy"><Icon name="monitor-play" /></span>
+          <h3>Shekinah Television</h3>
+          <p>
+            A satellite channel based in India that broadcasts Christian programmes, news and current affairs in
+            Malayalam and English.
+          </p>
+        </div>
       </div>
     </div>
   </section>

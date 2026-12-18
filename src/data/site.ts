@@ -67,7 +67,8 @@ export interface Video {
   topic: VideoTopic;
 }
 
-// Featured stories from the SG News YouTube channel, newest first as shared in December 2026.
+// Featured stories from SG News (Shekinah Global), the global YouTube news channel of the Shekinah family.
+// Newest first, as shared in December 2026.
 export const featuredSource = { name: 'SG News', href: 'https://www.youtube.com/@SGNEWS-SG' } as const;
 
 export const featuredVideos: Video[] = [
