@@ -34,10 +34,10 @@ settings, under **Pages**, the source must be set to **GitHub Actions**.
 
 ## Images
 
-- `src/assets/images/pope-leo-xiv.jpg`: Pope Leo XIV at his audience with the media, 12 May 2025. Photo by Edgar
-  Beltrán, The Pillar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via
-  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pope_Leo_XIV_2025_(cropped).png). The credit must stay
-  next to the photo wherever it is used.
+- `src/assets/images/pope-leo-xiv.jpg`: Pope Leo XIV at a general audience, 25 March 2026. Photo by the Estonian
+  Foreign Ministry, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paavst_Leo_XIV_audients_25.03.2026_(cropped).jpg),
+  cropped. The credit must stay next to the photo wherever it is used.
 - The other photographs in `src/assets/images/` are AI-generated illustrations made for this site. They show no
   real people or places.
 - The logo mark in `src/assets/brand/` is cut out of the charity's existing logo.

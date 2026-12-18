@@ -49,9 +49,9 @@ export const popeQuote = {
 } as const;
 
 export const popePhotoCredit = {
-  text: 'Photo: Edgar Beltrán, The Pillar, CC BY-SA 4.0, cropped',
-  href: 'https://commons.wikimedia.org/wiki/File:Pope_Leo_XIV_2025_(cropped).png',
-  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  text: 'Photo: Estonian Foreign Ministry, CC BY 4.0, cropped',
+  href: 'https://commons.wikimedia.org/wiki/File:Paavst_Leo_XIV_audients_25.03.2026_(cropped).jpg',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
 } as const;
 
 export type VideoTopic =
