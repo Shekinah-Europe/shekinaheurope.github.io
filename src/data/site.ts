@@ -53,10 +53,9 @@ export const jesusImage: { alt: string; credit?: { text: string; href: string } 
   alt: 'The Sacred Heart of Jesus: Christ in a white tunic and red mantle, pointing to his radiant heart crowned with thorns',
 };
 
-// The words of Jesus on the card under his picture at the top of the home page.
+// The Bible verse on the card under the picture of Jesus at the top of the home page.
 export const heroVerse = {
   text: 'Come to me, all who labour and are heavy laden, and I will give you rest.',
-  speaker: 'Jesus',
   reference: 'Matthew 11:28',
 } as const;
 

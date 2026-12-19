@@ -1145,23 +1145,33 @@ a.card:hover,
 }
 
 /* The Pope's photo in 'Rooted in the Church', with his words on a card over its foot */
+/* A little smaller than the picture of Jesus at the top (440px) */
 .church-figure {
-  width: min(100%, 500px);
+  width: min(100%, 360px);
   justify-self: center;
 }
 
 .church-figure .quote-card {
-  margin: -4rem -2rem 0 1rem;
+  margin: -4rem -3rem 0 -2rem;
   background: var(--ivory-50);
 }
 
 .church-figure .media-credit {
   margin-top: 0.9rem;
+  margin-right: -3rem;
 }
 
 @media (max-width: 900px) {
+  .church-figure {
+    width: min(100% - 3rem, 290px);
+  }
+
   .church-figure .quote-card {
-    margin: -3rem 0 0 1rem;
+    margin: -3rem -1.5rem 0;
+  }
+
+  .church-figure .media-credit {
+    margin-right: -1.5rem;
   }
 }
 
