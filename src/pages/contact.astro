@@ -2,14 +2,20 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { site, socials } from '../data/site';
+import { sgNewsSocials, site, socials } from '../data/site';
 
 import europe from '../assets/images/europe-network.jpg';
 
 const youtube = socials.find((s) => s.icon === 'youtube')!.href;
+
+const sgNewsText = {
+  Facebook: 'Follow SG News, the global news channel of the Shekinah family.',
+  Instagram: 'Pictures and stories of faith from SG News.',
+  X: 'SG News on the Church in Britain and around the world.',
+} as const;
 ---
 
-<Base title="Contact" description="Contact Shekinah Media Europe by email, or follow us on YouTube.">
+<Base title="Contact" description="Contact Shekinah Media Europe by email, or follow us on YouTube, Facebook, Instagram and X.">
   <PageHero
     eyebrow="Contact"
     title="We would love to hear from you"
@@ -33,6 +39,18 @@ const youtube = socials.find((s) => s.icon === 'youtube')!.href;
           <p>Subscribe to Shekinah Europe for new programmes, series and prayer.</p>
           <span class="text-link">@shekinaheurope <Icon name="arrow-right" /></span>
         </a>
+      </div>
+      <div class="grid-3 contact-socials">
+        {
+          sgNewsSocials.map((s, i) => (
+            <a class="card" href={s.href} target="_blank" rel="noopener" data-reveal style={`--reveal-delay: ${i * 0.08}s`}>
+              <span class="icon-badge"><Icon name={s.icon} /></span>
+              <h3>{s.name}</h3>
+              <p>{sgNewsText[s.name]}</p>
+              <span class="text-link">{s.handle} <Icon name="arrow-right" /></span>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>

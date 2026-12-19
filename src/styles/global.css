@@ -1054,6 +1054,17 @@ a.card:hover,
   }
 }
 
+/* Contact page: three social cards in one row under Email and YouTube */
+.contact-socials {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 681px) {
+  .contact-socials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .check-list {
   display: grid;
   gap: 0.7rem;

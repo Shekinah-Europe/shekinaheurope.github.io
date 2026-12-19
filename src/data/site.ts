@@ -88,9 +88,9 @@ export interface Video {
 export const featuredSource = { name: 'SG News', href: 'https://www.youtube.com/@SGNEWS-SG' } as const;
 
 export const sgNewsSocials = [
-  { name: 'Facebook', href: 'https://www.facebook.com/people/SG-News/61564278617499/', icon: 'facebook' },
-  { name: 'Instagram', href: 'https://www.instagram.com/sgnews_sg/', icon: 'instagram' },
-  { name: 'X', href: 'https://x.com/SGNews123', icon: 'x' },
+  { name: 'Facebook', href: 'https://www.facebook.com/people/SG-News/61564278617499/', icon: 'facebook', handle: 'SG News' },
+  { name: 'Instagram', href: 'https://www.instagram.com/sgnews_sg/', icon: 'instagram', handle: '@sgnews_sg' },
+  { name: 'X', href: 'https://x.com/SGNews123', icon: 'x', handle: '@SGNews123' },
 ] as const;
 
 export const featuredVideos: Video[] = [
