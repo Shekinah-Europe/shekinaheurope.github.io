@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Icon from '../components/Icon.astro';
-import { featuredSource, featuredVideos, playlists, socials, type VideoTopic } from '../data/site';
+import { featuredSource, featuredVideos, playlists, sgNewsSocials, socials, type VideoTopic } from '../data/site';
 
 import studio from '../assets/images/studio-camera.jpg';
 
@@ -38,6 +38,17 @@ const count = (t: VideoTopic) => featuredVideos.filter((v) => v.topic === t).len
           <p>
             SG News (SG stands for Shekinah Global) is the global YouTube news channel of the Shekinah family,
             reporting on faith, witness and the persecuted Church.
+          </p>
+          <p>
+            Follow SG News on{' '}
+            {
+              sgNewsSocials.map((s, i) => (
+                <>
+                  {i > 0 && (i === sgNewsSocials.length - 1 ? ' and ' : ', ')}
+                  <a href={s.href} target="_blank" rel="noopener">{s.name}</a>
+                </>
+              ))
+            }.
           </p>
         </div>
         <a class="btn btn--navy" href={featuredSource.href} target="_blank" rel="noopener">

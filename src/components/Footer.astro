@@ -2,10 +2,14 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logoLight from '../assets/brand/logo-mark-light.png';
-import { nav, site, socials } from '../data/site';
+import { featuredSource, nav, sgNewsSocials, site, socials } from '../data/site';
 
 const year = new Date().getFullYear();
 const youtube = socials.find((s) => s.icon === 'youtube')!.href;
+const follow = [
+  ...socials.map((s) => ({ ...s, label: `${site.name} on ${s.name}` })),
+  ...sgNewsSocials.map((s) => ({ ...s, label: `${featuredSource.name} on ${s.name}` })),
+];
 ---
 
 <footer class="site-footer">
@@ -24,9 +28,9 @@ const youtube = socials.find((s) => s.icon === 'youtube')!.href;
       </p>
       <ul class="socials" role="list">
         {
-          socials.map((s) => (
+          follow.map((s) => (
             <li>
-              <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.name} (opens in a new tab)`}>
+              <a href={s.href} target="_blank" rel="noopener" title={s.label} aria-label={`${s.label} (opens in a new tab)`}>
                 <Icon name={s.icon} />
               </a>
             </li>

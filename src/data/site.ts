@@ -13,7 +13,8 @@ export const site = {
   motto: 'Face of Jesus, Voice of the Church',
 } as const;
 
-// Social accounts. Only add accounts the charity has confirmed are its own.
+// The charity's own social accounts. These also go into the page metadata as "sameAs", so accounts that belong to
+// SG News go in `sgNewsSocials` below, not here.
 export const socials = [
   { name: 'YouTube', href: 'https://www.youtube.com/@shekinaheurope', icon: 'youtube' },
 ] as const;
@@ -85,6 +86,12 @@ export interface Video {
 // Featured stories from SG News (Shekinah Global), the global YouTube news channel of the Shekinah family.
 // Newest first, as shared in December 2026.
 export const featuredSource = { name: 'SG News', href: 'https://www.youtube.com/@SGNEWS-SG' } as const;
+
+export const sgNewsSocials = [
+  { name: 'Facebook', href: 'https://www.facebook.com/people/SG-News/61564278617499/', icon: 'facebook' },
+  { name: 'Instagram', href: 'https://www.instagram.com/sgnews_sg/', icon: 'instagram' },
+  { name: 'X', href: 'https://x.com/SGNews123', icon: 'x' },
+] as const;
 
 export const featuredVideos: Video[] = [
   { id: 'ZhA3zFtk8mE', title: 'The “Bernadette” Who Serenaded the Pope at Lourdes Shelter', topic: 'Stories of Faith' },
