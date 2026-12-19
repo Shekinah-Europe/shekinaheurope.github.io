@@ -17,7 +17,8 @@ interface Props {
 
 const { title, description = site.description, ogImage = '/og-image.jpg' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname.replace(/\/index$/, '/') || '/', Astro.site);
+// Pages are built as about.html but linked and listed in the sitemap as /about.
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
 
 const jsonLd = {
