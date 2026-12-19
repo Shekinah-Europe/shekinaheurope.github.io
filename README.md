@@ -34,14 +34,10 @@ settings, under **Pages**, the source must be set to **GitHub Actions**.
 
 ## Images
 
-- `src/assets/images/pope-leo-xiv.jpg`: Pope Leo XIV at a general audience, 25 March 2026. Photo by the Estonian
-  Foreign Ministry, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via
-  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paavst_Leo_XIV_audients_25.03.2026_(cropped).jpg),
-  cropped. The credit must stay next to the photo wherever it is used.
-- `src/assets/images/pope-leo-xiv-hero.jpg`: Pope Leo XIV at the Vatican, October 2025, beside Jesus at the top of
-  the home page. Photo by the Presidencia de Guatemala, public domain, via
+- `src/assets/images/pope-leo-xiv.jpg`: Pope Leo XIV at the Vatican, October 2025, in 'Rooted in the Church' on the
+  home page. Photo by the Presidencia de Guatemala, public domain, via
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidente_Bernardo_Ar%C3%A9valo_sostiene_reuni%C3%B3n_con_el_Papa_Le%C3%B3n_XIV_en_el_Vaticano._20251011_-_54852216516.jpg),
-  cropped.
+  cropped. Keep the credit next to the photo.
 - `src/assets/images/jesus.jpg`: the Sacred Heart of Jesus at the top of the home page, an AI-generated painting made
   for this site.
 - The other photographs in `src/assets/images/` are AI-generated illustrations made for this site. They show no

@@ -4,12 +4,11 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Ornament from '../components/Ornament.astro';
-import { featuredSource, featuredVideos, jesusImage, popeHeroPhoto, popePhotoCredit, popeQuote, site, socials } from '../data/site';
+import { featuredSource, featuredVideos, heroVerse, jesusImage, popePhoto, popeQuote, site, socials } from '../data/site';
 
 import heroBg from '../assets/images/hero-basilica-light.jpg';
 import jesus from '../assets/images/jesus.jpg';
 import pope from '../assets/images/pope-leo-xiv.jpg';
-import popeHero from '../assets/images/pope-leo-xiv-hero.jpg';
 import cross from '../assets/images/cross-sunrise.jpg';
 import candles from '../assets/images/prayer-candles.jpg';
 import filmCrew from '../assets/images/film-crew.jpg';
@@ -46,49 +45,33 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
       </div>
 
       <div class="hero__figure">
-        <div class="hero__duo">
-          <div class="arch-frame hero__jesus">
-            <div class="arch">
-              <Image
-                src={jesus}
-                alt={jesusImage.alt}
-                widths={[360, 540, 720, 1000]}
-                sizes="(min-width: 900px) 300px, 54vw"
-                quality={86}
-                loading="eager"
-                fetchpriority="high"
-              />
-            </div>
-          </div>
-          <div class="arch hero__pope">
+        <div class="arch-frame">
+          <div class="arch">
             <Image
-              src={popeHero}
-              alt={popeHeroPhoto.alt}
-              widths={[300, 480, 640, 900]}
-              sizes="(min-width: 900px) 245px, 44vw"
-              quality={88}
+              src={jesus}
+              alt={jesusImage.alt}
+              widths={[400, 600, 880, 1120]}
+              sizes="(min-width: 900px) 440px, 380px"
+              quality={86}
               loading="eager"
+              fetchpriority="high"
             />
           </div>
         </div>
         <figure class="quote-card">
-          <blockquote cite={popeQuote.href}>
-            <p>{popeQuote.text}</p>
+          <blockquote>
+            <p>{heroVerse.text}</p>
           </blockquote>
           <figcaption>
-            <strong>{popeQuote.author}</strong>
-            <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
+            <strong>{heroVerse.speaker}</strong>
+            <span>{heroVerse.reference}</span>
           </figcaption>
         </figure>
-        <p class="photo-credit">
-          {jesusImage.credit && (
-            <>
-              <a href={jesusImage.credit.href} target="_blank" rel="noopener">{jesusImage.credit.text}</a>.{' '}
-            </>
-          )}
-          Photo of Pope Leo XIV:{' '}
-          <a href={popeHeroPhoto.credit.href} target="_blank" rel="noopener">{popeHeroPhoto.credit.text}</a>
-        </p>
+        {jesusImage.credit && (
+          <p class="photo-credit">
+            <a href={jesusImage.credit.href} target="_blank" rel="noopener">{jesusImage.credit.text}</a>
+          </p>
+        )}
       </div>
     </div>
     <svg class="hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -132,8 +115,55 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
     </div>
   </section>
 
-  <!-- Pillars -->
+  <!-- Rooted in the Church -->
   <section class="section section--cream">
+    <div class="container split split--reverse">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Rooted in the Church</p>
+        <h2>In full communion with the Church, alive in the Spirit</h2>
+        <p class="lead">
+          We are a Catholic ministry, faithful to the teaching of the Church and in communion with the Holy Father and
+          the bishops.
+        </p>
+        <p>
+          Our life and work grow from the Catholic Charismatic Renewal: a living, personal relationship with Jesus,
+          openness to the gifts of the Holy Spirit, and a deep love for the Church and her sacraments.
+        </p>
+        <ul class="check-list">
+          <li>Centred on the Holy Eucharist and Eucharistic adoration</li>
+          <li>Nourished by Sacred Scripture and the teaching of the Church</li>
+          <li>Sustained by intercessory prayer, retreats and praise</li>
+        </ul>
+      </div>
+      <div class="church-figure" data-reveal style="--reveal-delay: 0.1s">
+        <div class="media-frame media-frame--arch">
+          <Image
+            src={pope}
+            alt={popePhoto.alt}
+            widths={[480, 720, 1040]}
+            sizes="(min-width: 900px) 520px, 90vw"
+            quality={88}
+          />
+        </div>
+        <figure class="quote-card">
+          <blockquote cite={popeQuote.href}>
+            <p>{popeQuote.text}</p>
+          </blockquote>
+          <figcaption>
+            <strong>{popeQuote.author}</strong>
+            <a href={popeQuote.href} target="_blank" rel="noopener">{popeQuote.source}</a>
+          </figcaption>
+        </figure>
+        <p class="media-credit">
+          {popePhoto.caption} Photo:{' '}
+          <a href={popePhoto.credit.href} target="_blank" rel="noopener">{popePhoto.credit.text}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="section">
     <div class="container">
       <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow eyebrow--center">Our calling</p>
@@ -168,44 +198,6 @@ const side = [pick('iLXbnpfsVIk'), pick('E5vhhQk5EBs'), pick('DhFx0-5q3xo')];
           <p><a class="text-link" href="/watch">Start watching <Icon name="arrow-right" /></a></p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Rooted in the Church -->
-  <section class="section">
-    <div class="container split split--reverse">
-      <div class="stack" data-reveal>
-        <p class="eyebrow">Rooted in the Church</p>
-        <h2>In full communion with the Church, alive in the Spirit</h2>
-        <p class="lead">
-          We are a Catholic ministry, faithful to the teaching of the Church and in communion with the Holy Father and
-          the bishops.
-        </p>
-        <p>
-          Our life and work grow from the Catholic Charismatic Renewal: a living, personal relationship with Jesus,
-          openness to the gifts of the Holy Spirit, and a deep love for the Church and her sacraments.
-        </p>
-        <ul class="check-list">
-          <li>Centred on the Holy Eucharist and Eucharistic adoration</li>
-          <li>Nourished by Sacred Scripture and the teaching of the Church</li>
-          <li>Sustained by intercessory prayer, retreats and praise</li>
-        </ul>
-      </div>
-      <figure data-reveal style="--reveal-delay: 0.1s">
-        <div class="media-frame media-frame--arch">
-          <Image
-            src={pope}
-            alt="Pope Leo XIV, smiling, at a general audience in Saint Peter’s Square in March 2026"
-            widths={[480, 720, 960, 1200]}
-            sizes="(min-width: 900px) 520px, 90vw"
-            quality={86}
-          />
-        </div>
-        <figcaption class="media-credit">
-          Pope Leo XIV, March 2026. Photo:{' '}
-          <a href={popePhotoCredit.href} target="_blank" rel="noopener">{popePhotoCredit.text}</a>
-        </figcaption>
-      </figure>
     </div>
   </section>
 

@@ -53,19 +53,21 @@ export const jesusImage: { alt: string; credit?: { text: string; href: string } 
   alt: 'The Sacred Heart of Jesus: Christ in a white tunic and red mantle, pointing to his radiant heart crowned with thorns',
 };
 
-// The photo of the Pope beside Jesus at the top of the home page.
-export const popeHeroPhoto = {
+// The words of Jesus on the card under his picture at the top of the home page.
+export const heroVerse = {
+  text: 'Come to me, all who labour and are heavy laden, and I will give you rest.',
+  speaker: 'Jesus',
+  reference: 'Matthew 11:28',
+} as const;
+
+// The photo of the Pope in 'Rooted in the Church' on the home page. The credit must stay next to it.
+export const popePhoto = {
   alt: 'Pope Leo XIV in his red mozzetta and stole, at the Vatican in October 2025',
+  caption: 'Pope Leo XIV at the Vatican, October 2025.',
   credit: {
     text: 'Presidencia de Guatemala, public domain, cropped',
     href: 'https://commons.wikimedia.org/wiki/File:Presidente_Bernardo_Ar%C3%A9valo_sostiene_reuni%C3%B3n_con_el_Papa_Le%C3%B3n_XIV_en_el_Vaticano._20251011_-_54852216516.jpg',
   },
-} as const;
-
-export const popePhotoCredit = {
-  text: 'Estonian Foreign Ministry, CC BY 4.0, cropped',
-  href: 'https://commons.wikimedia.org/wiki/File:Paavst_Leo_XIV_audients_25.03.2026_(cropped).jpg',
-  license: 'https://creativecommons.org/licenses/by/4.0/',
 } as const;
 
 export type VideoTopic =

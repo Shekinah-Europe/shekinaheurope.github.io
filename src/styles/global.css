@@ -741,9 +741,9 @@ p {
 
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
   padding-block: clamp(3rem, 6vw, 5.5rem) clamp(5rem, 10vw, 8.5rem);
 }
 
@@ -795,24 +795,7 @@ p {
 .hero__figure {
   position: relative;
   justify-self: center;
-  width: min(100%, 600px);
-}
-
-/* Jesus first and tallest, the Pope beside him: "Face of Jesus, Voice of the Church" */
-.hero__duo {
-  display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(0.9rem, 2vw, 1.4rem);
-}
-
-.hero__pope {
-  outline: 1px solid rgb(226 188 99 / 0.6);
-  outline-offset: 7px;
-}
-
-.hero__duo + .quote-card {
-  margin: -2.25rem -1rem 0 -2rem;
+  width: min(100%, 440px);
 }
 
 .arch {
@@ -840,10 +823,6 @@ p {
   border: 1px solid rgb(226 188 99 / 0.6);
   border-radius: 999px 999px var(--radius) var(--radius);
   pointer-events: none;
-}
-
-.hero__figure .arch img {
-  object-position: 50% 50%;
 }
 
 .quote-card {
@@ -928,16 +907,12 @@ p {
       linear-gradient(180deg, rgb(6 20 48 / 0.92) 0%, rgb(6 20 48 / 0.8) 55%, rgb(6 20 48 / 0.92) 100%);
   }
 
-  /* On phones, open with Jesus and the Pope, then the headline */
+  /* On phones, open with Jesus, then the headline */
   .hero__figure {
     order: -1;
-    width: min(100%, 460px);
+    width: min(100%, 380px);
     margin-inline: auto;
     margin-top: 0.75rem;
-  }
-
-  .hero__duo + .quote-card {
-    margin: -2rem 0 0;
   }
 
   .quote-card {
@@ -1128,6 +1103,7 @@ a.card:hover,
 
 .media-frame {
   position: relative;
+  isolation: isolate;
 }
 
 .media-frame img {
@@ -1166,6 +1142,27 @@ a.card:hover,
 
 .media-credit a {
   color: inherit;
+}
+
+/* The Pope's photo in 'Rooted in the Church', with his words on a card over its foot */
+.church-figure {
+  width: min(100%, 500px);
+  justify-self: center;
+}
+
+.church-figure .quote-card {
+  margin: -4rem -2rem 0 1rem;
+  background: var(--ivory-50);
+}
+
+.church-figure .media-credit {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .church-figure .quote-card {
+    margin: -3rem 0 0 1rem;
+  }
 }
 
 .motto {
